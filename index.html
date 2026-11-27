@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>안산 아르뮤제자이 | 관심고객 등록</title>
+<meta name="description" content="안산 성포동 옛 홈플러스 부지, 지상 49층 1,354세대 아르뮤제자이 관심고객 등록">
+<meta property="og:title" content="안산 아르뮤제자이 관심고객 등록">
+<meta property="og:description" content="지상 49층 · 1,354세대 · 중앙역 역세권 · 분양조건 확정 시 우선 안내">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  :root{--ink:#14161c;--ink2:#1f222b;--paper:#f6f2ea;--gold:#c2a06a;--gold-d:#8c6c3c;--line:#e4dccd;--muted:#6f685d;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:#e9e4da;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:520px;margin:0 auto;background:var(--paper);min-height:100vh}
+
+  /* ── 1면: 짧은 헤드 + 폼 ── */
+  .top{background:var(--ink);color:var(--paper);padding:22px 20px 70px;position:relative;overflow:hidden}
+  .top::before{content:"";position:absolute;right:-30px;top:-20px;width:170px;height:220px;border:1px solid rgba(194,160,106,.35)}
+  .top::after{content:"";position:absolute;right:30px;top:30px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d6b47c,#6e5430);opacity:.8}
+  .eyebrow{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:600;position:relative}
+  .top h1{font-family:"Noto Serif KR",serif;font-size:30px;line-height:1.25;margin:8px 0 4px;position:relative}
+  .top h1 small{display:block;font-family:Pretendard,sans-serif;font-size:14px;font-weight:400;color:#cfc6b6;margin-bottom:4px}
+  .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative}
+  .kw span{font-size:12.5px;padding:4px 10px;border:1px solid rgba(246,242,234,.28);border-radius:999px;color:#eee6d8}
+  .kw b{color:var(--gold)}
+
+  .form-box{background:var(--white);margin:-52px 14px 0;padding:22px 18px 20px;border-top:3px solid var(--gold-d);box-shadow:0 10px 30px rgba(0,0,0,.12);position:relative;z-index:2}
+  .form-box h2{font-family:"Noto Serif KR",serif;font-size:21px;text-align:center}
+  .form-box .sub{text-align:center;font-size:13px;color:var(--muted);margin:2px 0 14px}
+  .row{display:flex;gap:8px;margin-bottom:8px}
+  input.tx{width:100%;padding:13px 12px;border:1px solid var(--line);font-size:16px;background:var(--paper);font-family:inherit;border-radius:0}
+  input.tx:focus{outline:none;border-color:var(--gold-d)}
+  .lb{font-size:13px;font-weight:600;margin:6px 0 6px}
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .chips input{display:none}
+  .chips label{display:block;text-align:center;padding:11px 0;border:1px solid var(--line);font-size:13.5px;cursor:pointer;background:var(--paper)}
+  .chips input:checked+label{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .agree{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .agree div{display:flex;align-items:flex-start;gap:7px;margin-top:6px}
+  .agree input{margin-top:2px;width:17px;height:17px;flex:0 0 17px;accent-color:var(--gold-d)}
+  .agree a{color:var(--gold-d);white-space:nowrap}
+  .agree .all{font-weight:700;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .btn{display:block;width:100%;margin-top:14px;padding:16px;border:none;background:var(--gold-d);color:#fff;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn:disabled{opacity:.6}
+  .err{color:#b4442c;font-size:13px;margin-top:8px;text-align:center;min-height:16px}
+  .benefit{display:flex;justify-content:space-around;margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
+  .benefit b{display:block;color:var(--ink);font-size:13px}
+
+  .done{display:none;text-align:center}
+  .done .ck{width:56px;height:56px;border-radius:50%;background:var(--gold-d);color:#fff;font-size:28px;line-height:56px;margin:4px auto 12px}
+  .done table{width:100%;margin:14px 0;border-collapse:collapse;font-size:14px;text-align:left}
+  .done td{padding:8px;border-bottom:1px solid var(--line)}
+  .done td:first-child{color:var(--muted);width:84px}
+  .call{display:block;padding:15px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:16px}
+
+  .scroll-hint{text-align:center;font-size:12px;color:var(--muted);padding:16px 0 4px}
+  .scroll-hint i{display:block;font-style:normal;animation:b 1.6s infinite}
+  @keyframes b{50%{transform:translateY(4px)}}
+
+  /* ── 정보 섹션 ── */
+  section{padding:34px 20px;border-top:1px solid var(--line)}
+  section.dark{background:var(--ink);color:var(--paper);border-top:none}
+  .en{font-size:11px;letter-spacing:.25em;color:var(--gold-d);font-weight:700}
+  .dark .en{color:var(--gold)}
+  .st{font-family:"Noto Serif KR",serif;font-size:22px;line-height:1.35;margin:6px 0 14px}
+  .lead{font-size:14.5px;color:var(--muted);margin-bottom:16px}
+  .dark .lead{color:#bdb5a6}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--white);color:var(--ink)}
+  .tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .tbl th{width:78px;color:var(--muted);font-weight:600;background:#faf7f1}
+  .tbl.c td,.tbl.c th{text-align:center}
+  .tbl.c thead th{background:var(--ink);color:var(--paper);width:auto}
+  .tbl.c td.l{text-align:left;font-size:13px;color:var(--muted)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.12);margin-top:6px}
+  .stat{background:var(--ink2);text-align:center;padding:16px 4px}
+  .stat strong{display:block;font-family:"Noto Serif KR",serif;font-size:21px;color:var(--gold)}
+  .stat span{font-size:11.5px;color:#bdb5a6}
+
+  .pt{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+  .pt:first-of-type{border-top:none}
+  .dark .pt{border-color:rgba(255,255,255,.1)}
+  .ic{flex:0 0 36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .pt h3{font-size:15.5px;margin-bottom:2px}
+  .pt p{font-size:13.5px;color:var(--muted)}
+  .dark .pt p{color:#bdb5a6}
+
+  .club{background:var(--white);border:1px solid var(--line);padding:16px;margin-bottom:10px}
+  .club h3{font-size:15px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .club h3 em{font-style:normal;font-size:12px;color:var(--gold-d);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:12.5px;padding:4px 9px;background:var(--paper);border:1px solid var(--line)}
+
+  .cta{background:var(--gold-d);color:#fff;text-align:center;padding:30px 20px}
+  .cta p{font-family:"Noto Serif KR",serif;font-size:19px;margin-bottom:14px}
+  .cta a{display:inline-block;padding:13px 28px;background:var(--white);color:var(--ink);text-decoration:none;font-weight:700}
+
+  footer{padding:24px 20px 100px;font-size:11.5px;color:var(--muted);line-height:1.8;background:var(--paper)}
+  footer strong{color:var(--ink)}
+  .notice{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;display:flex;max-width:520px;margin:0 auto;z-index:10;padding-bottom:env(safe-area-inset-bottom);background:var(--ink);transform:translateY(110%);transition:transform .25s}
+  .sticky.on{transform:none}
+  .sticky a{flex:1;text-align:center;padding:15px 0;font-weight:700;text-decoration:none;font-size:15px}
+  .s-call{color:var(--paper)}
+  .s-form{background:var(--gold-d);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ═══ 1면 ═══ -->
+  <header class="top">
+    <div class="eyebrow">ART × MUSÉE · GS건설 시공</div>
+    <h1><small>안산 성포동 · 옛 홈플러스 안산점 부지</small>아르뮤제자이</h1>
+    <div class="kw">
+      <span><b>49층</b> 랜드마크</span>
+      <span><b>1,354</b>세대</span>
+      <span>중앙역 역세권</span>
+    </div>
+  </header>
+
+  <div class="form-box" id="apply">
+    <div id="formArea">
+      <h2>관심고객 등록</h2>
+      <p class="sub">분양조건·프로모션 확정 시 가장 먼저 안내해 드립니다</p>
+      <form id="leadForm" novalidate>
+        <div class="row">
+          <input class="tx" type="text" id="name" placeholder="이름" autocomplete="name" style="flex:0 0 38%">
+          <input class="tx" type="tel" id="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
+        </div>
+        <p class="lb">관심 타입</p>
+        <div class="chips">
+          <input type="radio" name="type" id="t84" value="84㎡"><label for="t84">84㎡</label>
+          <input type="radio" name="type" id="t99" value="99㎡"><label for="t99">99㎡</label>
+          <input type="radio" name="type" id="t104" value="104㎡"><label for="t104">104㎡</label>
+          <input type="radio" name="type" id="tof" value="오피스텔"><label for="tof">오피스텔</label>
+        </div>
+        <div class="agree">
+          <div class="all"><input type="checkbox" id="agreeAll"><label for="agreeAll">전체 동의</label></div>
+          <div><input type="checkbox" class="ag" id="ag1"><label for="ag1">[필수] 개인정보 수집·이용 동의 (이름·연락처·관심타입 / 분양정보 안내 및 상담 / 상담 종료 후 1년) <a href="privacy-coreagency.html" target="_blank">보기</a></label></div>
+          <div><input type="checkbox" class="ag" id="ag2"><label for="ag2">[필수] 개인정보 제3자 제공 동의 (제공받는 자: 아르뮤제자이 분양대행사 / 목적: 분양 상담·견본주택 방문 안내 / 항목: 이름·연락처·관심타입 / 보유: 상담 종료 후 1년) <a href="privacy-coreagency.html#third" target="_blank">보기</a></label></div>
+          <div><input type="checkbox" class="ag" id="ag3"><label for="ag3">[필수] 분양정보(광고성 정보) 문자·전화 수신 동의 <a href="privacy-coreagency.html#s7" target="_blank">보기</a></label></div>
+        </div>
+        <button class="btn" type="submit" id="submitBtn">관심고객 등록하기</button>
+        <p class="err" id="err"></p>
+      </form>
+      <div class="benefit">
+        <div><b>분양조건</b>우선 안내</div>
+        <div><b>견본주택</b>방문 예약</div>
+        <div><b>1:1</b>전담 상담</div>
+      </div>
+    </div>
+    <div class="done" id="doneArea">
+      <div class="ck">✓</div>
+      <h2>관심고객 등록 완료</h2>
+      <p class="sub">분양 일정·조건이 확정되면 가장 먼저 연락드리겠습니다</p>
+      <table>
+        <tr><td>이름</td><td id="dName"></td></tr>
+        <tr><td>연락처</td><td id="dPhone"></td></tr>
+        <tr><td>관심 타입</td><td id="dType"></td></tr>
+        <tr><td>등록 시각</td><td id="dTime"></td></tr>
+      </table>
+      <a class="call" href="tel:16887038">📞 지금 바로 상담 1688-7038</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">단지 정보 더 보기<i>⌄</i></div>
+
+  <!-- ═══ 사업개요 ═══ -->
+  <section class="dark">
+    <p class="en">PROJECT OVERVIEW</p>
+    <h2 class="st">안산 스카이라인을 바꿀<br>지상 49층 대단지</h2>
+    <div class="stats">
+      <div class="stat"><strong>49층</strong><span>지하6층~지상49층</span></div>
+      <div class="stat"><strong>6개 동</strong><span>아파트4 · 오피스텔2</span></div>
+      <div class="stat"><strong>1,354</strong><span>총 세대(실)</span></div>
+    </div>
+    <table class="tbl" style="margin-top:16px">
+      <tr><th>위치</th><td>경기도 안산시 상록구 성포동 일원<br>(옛 홈플러스 안산점 부지)</td></tr>
+      <tr><th>규모</th><td>아파트 984세대 (101~104동)<br>주거용 오피스텔 370실 (201·202동)</td></tr>
+      <tr><th>주택형</th><td>아파트 전용 84·99·104㎡<br>오피스텔 전용 84㎡</td></tr>
+      <tr><th>시공</th><td>GS건설</td></tr>
+      <tr><th>입주</th><td>2031년 상반기 예정</td></tr>
+    </table>
+  </section>
+
+  <!-- ═══ 입지 ═══ -->
+  <section>
+    <p class="en">LOCATION</p>
+    <h2 class="st">교통·생활·문화·자연을<br>한 번에 누리는 중심 입지</h2>
+    <div class="pt"><div class="ic">🚇</div><div>
+      <h3>중앙역 더블 역세권</h3>
+      <p>4호선·수인분당선 중앙역 도보권, 신안산선(예정)·상록수역 GTX-C(예정)·초지역 KTX(예정), 영동·서해안고속도로 접근</p></div></div>
+    <div class="pt"><div class="ic">🛍️</div><div>
+      <h3>원스톱 생활 인프라</h3>
+      <p>롯데백화점·롯데마트·NC백화점·CGV, 고려대 안산병원, 안산버스터미널 바로 앞</p></div></div>
+    <div class="pt"><div class="ic">🎨</div><div>
+      <h3>문화 예술 생활권</h3>
+      <p>단지 옆 김홍도미술관, 안산문화예술의전당, 성포예술광장, 단원조각공원</p></div></div>
+    <div class="pt"><div class="ic">🌳</div><div>
+      <h3>노적봉 숲세권</h3>
+      <p>노적봉공원·성호공원과 맞닿은 쾌적한 녹지 환경</p></div></div>
+  </section>
+
+  <!-- ═══ 타입 ═══ -->
+  <section>
+    <p class="en">UNIT PLAN</p>
+    <h2 class="st">수요층 두터운<br>중대형 위주 구성</h2>
+    <table class="tbl c">
+      <thead><tr><th>타입</th><th>세대수</th><th>특징</th></tr></thead>
+      <tr><td>84㎡A</td><td>180</td><td class="l">조망형 다이닝 · 알파룸</td></tr>
+      <tr><td>84㎡B</td><td>88</td><td class="l" rowspan="2">실속형 84㎡ 평면</td></tr>
+      <tr><td>84㎡C</td><td>90</td></tr>
+      <tr><td>99㎡A</td><td>180</td><td class="l">침실 4개 · 와이드 다이닝</td></tr>
+      <tr><td>99㎡B</td><td>272</td><td class="l">가장 많은 공급 타입</td></tr>
+      <tr><td>104㎡</td><td>174</td><td class="l">알파룸·베타룸 · 대형 드레스룸 · 팬트리</td></tr>
+      <tr><td>오피스텔<br>84㎡</td><td>370실</td><td class="l">201·202동 주거용 오피스텔</td></tr>
+    </table>
+    <p class="lead" style="margin:14px 0 0;font-size:13px">확장 시 기본 제공: 이탈리아산 포셀린타일, 엔지니어드스톤 주방상판, 하이브리드 전기쿡탑, 디지털도어록 등</p>
+  </section>
+
+  <!-- ═══ 프리미엄 ═══ -->
+  <section class="dark">
+    <p class="en">PREMIUM</p>
+    <h2 class="st">예술이 일상이 되는<br>갤러리형 주거</h2>
+    <p class="lead">ART(예술)와 MUSÉE(미술관)를 더한 이름처럼, 가나아트와 협업해 공용부에 미술품을 주기적으로 큐레이션하고 도슨트 프로그램을 운영합니다.</p>
+    <div class="pt"><div class="ic">🖼️</div><div><h3>가나아트 미술품 큐레이션</h3><p>로비·커뮤니티에 국내외 작가 작품을 교체 전시</p></div></div>
+    <div class="pt"><div class="ic">🎵</div><div><h3>사운드챔버</h3><p>입주민 전용 음악 감상 공간</p></div></div>
+    <div class="pt"><div class="ic">🩺</div><div><h3>자이 웰니스 라운지</h3><p>헬스케어 플랫폼 솔닥 연계 건강관리·비대면 의료 서비스</p></div></div>
+  </section>
+
+  <!-- ═══ 커뮤니티 ═══ -->
+  <section>
+    <p class="en">COMMUNITY</p>
+    <h2 class="st">휴식의 가치를 높이는<br>고품격 커뮤니티</h2>
+    <div class="club"><h3>CLUB CLOUD <em>49F</em></h3>
+      <div class="tags"><span>스카이라운지</span><span>도심 파노라마 조망</span></div></div>
+    <div class="club"><h3>CLUB XIAN <em>3F · 웰니스</em></h3>
+      <div class="tags"><span>자이웰니스라운지</span><span>피트니스</span><span>GX룸</span><span>필라테스룸</span><span>사우나(남/여)</span></div></div>
+    <div class="club"><h3>CLUB XIAN <em>2F · 라이프</em></h3>
+      <div class="tags"><span>골프연습장(GDR 9대·스크린골프)</span><span>다이닝/PDR</span><span>교보문고 작은도서관</span><span>Café LIBRO</span><span>오픈스터디</span><span>독서실</span></div></div>
+    <div class="club"><h3>단지 조경 <em>OUTDOOR</em></h3>
+      <div class="tags"><span>워터테라스</span><span>엘리시안가든</span><span>아트플라자</span><span>메이플스퀘어</span><span>자이펀그라운드</span><span>어린이집</span><span>다함께돌봄센터</span></div></div>
+  </section>
+
+  <!-- ═══ 견본주택 ═══ -->
+  <section class="dark">
+    <p class="en">MODEL HOUSE</p>
+    <h2 class="st">견본주택은<br>100% 사전예약제</h2>
+    <table class="tbl" style="color:var(--ink)">
+      <tr><th>방문</th><td>사전 예약 후 방문, 1:1 전담 상담</td></tr>
+      <tr><th>위치</th><td>경기도 안산시 단원구 일원<br>(등록 고객께 상세 위치 안내)</td></tr>
+      <tr><th>운영</th><td>매일 10:00~18:00 (주말·공휴일 운영)</td></tr>
+      <tr><th>주차</th><td>견본주택 전용 주차장 무료</td></tr>
+    </table>
+  </section>
+
+  <div class="cta">
+    <p>분양조건 확정 소식,<br>가장 먼저 받아보세요</p>
+    <a href="#apply">관심고객 등록하기</a>
+  </div>
+
+  <footer>
+    <strong>분양 홍보·상담 : 코어에이전시</strong><br>
+    대표 고영화 · 1688-7038 · coreagency10@gmail.com<br>
+    경기도 고양시 덕양구 향기로 180 DMC마스터원 632호
+    <div class="notice">
+      ※ 본 페이지는 분양 광고대행사 코어에이전시가 운영하는 홍보 페이지이며, 시행사·시공사의 공식 홈페이지가 아닙니다.<br>
+      ※ 교통·개발계획 등은 계획 및 언론보도 기준으로 관계기관 사정에 따라 변경될 수 있으며, 단지 정보·공급조건은 입주자모집공고 및 공급계약서가 우선합니다.<br>
+      ※ 커뮤니티 시설 구성·운영은 사업 여건에 따라 변경될 수 있습니다.
+    </div>
+  </footer>
+
+  <nav class="sticky" id="sticky">
+    <a class="s-call" href="tel:16887038">📞 전화상담</a>
+    <a class="s-form" href="#apply">관심고객 등록</a>
+  </nav>
+</div>
+
+<script>
+  /* ▼ 리드 수신: 오산헤리티지 때 쓰던 Make 웹훅 URL로 교체 */
+  const WEBHOOK_URL = "https://hook.us2.make.com/foim8kjavaxgty9ttoehqxxyiivcg63x";
+
+  const qs = new URLSearchParams(location.search);
+  const utm = {};
+  ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(k => utm[k] = qs.get(k) || "");
+
+  // 폼이 화면 밖으로 나가면 하단 고정 버튼 표시
+  const sticky = document.getElementById("sticky");
+  new IntersectionObserver(([e]) => sticky.classList.toggle("on", !e.isIntersecting))
+    .observe(document.getElementById("apply"));
+
+  const phoneEl = document.getElementById("phone");
+  phoneEl.addEventListener("input", e => {
+    let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+    if (v.length > 7) v = v.replace(/(\d{3})(\d{4})(\d+)/, "$1-$2-$3");
+    else if (v.length > 3) v = v.replace(/(\d{3})(\d+)/, "$1-$2");
+    e.target.value = v;
+  });
+
+  const all = document.getElementById("agreeAll"), ags = [...document.querySelectorAll(".ag")];
+  all.addEventListener("change", () => ags.forEach(a => a.checked = all.checked));
+  ags.forEach(a => a.addEventListener("change", () => all.checked = ags.every(x => x.checked)));
+
+  document.getElementById("leadForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = document.getElementById("err");
+    const name = document.getElementById("name").value.trim();
+    const phone = phoneEl.value.trim();
+    const type = (document.querySelector('input[name="type"]:checked') || {}).value;
+    if (name.length < 2) return err.textContent = "이름을 입력해 주세요.";
+    if (!/^01[016789]-\d{3,4}-\d{4}$/.test(phone)) return err.textContent = "연락처를 정확히 입력해 주세요.";
+    if (!type) return err.textContent = "관심 타입을 선택해 주세요.";
+    if (!ags.every(a => a.checked)) return err.textContent = "필수 항목에 동의해 주세요.";
+    err.textContent = "";
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = "등록 중...";
+    const time = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
+    const data = { site: "아르뮤제자이", channel: "랜딩페이지", name, phone, type, time, agree_collect: "Y", agree_3rd: "Y", agree_ad: "Y", page: location.href, ...utm };
+
+    try {
+      // 폼 형식(x-www-form-urlencoded)으로 전송: 브라우저 사전요청(CORS) 없이 Make 웹훅이 바로 받음
+      await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+    } catch (_) {}
+
+    document.getElementById("dName").textContent = name;
+    document.getElementById("dPhone").textContent = phone;
+    document.getElementById("dType").textContent = type;
+    document.getElementById("dTime").textContent = time;
+    document.getElementById("formArea").style.display = "none";
+    document.getElementById("doneArea").style.display = "block";
+  });
+</script>
+</body>
+</html>
